@@ -1,0 +1,14 @@
+@startuml
+package "Legacy" {
+  class OrderManager {
+    + processOrder()
+  }
+}
+package "Refactored" {
+  class Order {
+    + getTotal()
+  }
+  interface IPaymentProcessor
+  OrderManager ..> Order : Refactored into
+}
+@enduml
